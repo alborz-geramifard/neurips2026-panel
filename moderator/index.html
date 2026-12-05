@@ -42,6 +42,13 @@ details p{margin:4px 0 0}
 .links a:hover{border-color:var(--mod)}
 .links a.old{background:transparent}
 .quick{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.quick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.clock{display:flex;align-items:center;gap:12px}
+#clk{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1}
+.now{display:flex;flex-direction:column;line-height:1.25;font-size:.84rem}.now b{color:var(--mod)}#left{color:var(--muted);font-variant-numeric:tabular-nums}
+#left.urgent{color:var(--warn);font-weight:700}
+.card.live{border-color:var(--mod);box-shadow:0 0 0 2px var(--mod)}
+h1,h2,.card{scroll-margin-top:110px}
 .quick .links{margin:0;align-items:center}.quick b{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
 ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 .table-scroll{overflow-x:auto}
@@ -51,7 +58,9 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 </head>
 <body><div class="wrap">
 
-<nav class="quick" aria-label="Slido admin"><div class="links"><b>Slido admin</b>
+<nav class="quick" aria-label="Clock and Slido admin">
+<div class="clock" aria-live="off"><span id="clk">--:--:--</span><span class="now"><b id="blk">Sydney time</b><span id="left"></span></span></div>
+<div class="links"><b>Slido admin</b>
 <a href="https://admin.sli.do/event/9svXtx5sZs6YHGgZX7E81n" target="_blank" rel="noopener">1 · #2202657 ↗</a>
 <a href="https://admin.sli.do/event/99tgxbY288CpQKhpz9TuPK" target="_blank" rel="noopener">2 · #2369391 ↗</a>
 <a href="https://admin.sli.do/event/swhSALMksRCmAe59yM7haQ" target="_blank" rel="noopener">3 · #1552886 ↗</a>
@@ -78,7 +87,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div class="legend"><span style="--c:var(--mod)">You: opening, seeded questions, predictions</span><span style="--c:var(--poll)">Polls</span><span style="--c:var(--aud)">Audience questions</span></div>
 
 <h2>Before 6:00</h2>
-<div class="card"><div class="table-scroll"><table>
+<div class="card" id="c-pre"><div class="table-scroll"><table>
 <tr><td class="t">5:30</td><td>10-minute huddle outside Parkside 2: mics, seating. Confirm each panelist is happy with their intro line (below at 6:00).</td></tr>
 <tr><td class="t">5:40</td><td><b>Slido check with the operator:</b> segment 1 event (#2202657) on screen with its QR, poll 1 ready, events 2 and 3 loaded. Open the admin views on your phone (sign in as host or co-host):
 <div class="links">
@@ -94,7 +103,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 
 <h2>The hour</h2>
 
-<div class="card">
+<div class="card" id="c-open">
 <div class="seghead"><b>Opening</b><span>6:00–6:03 · 3 min</span></div>
 <div class="table-scroll"><table>
 <tr><td class="t">6:00</td><td class="k"><span class="tag m">You</span></td><td><b>Welcome, then introduce each panelist in one line:</b>
@@ -115,8 +124,8 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <tr><td class="t">6:02</td><td class="k"><span class="tag a">Slido</span></td><td>Point the audience to the live polls and question pool.<span class="say">"Scan the QR. Vote and ask throughout. The top-voted questions come to the stage."</span></td></tr>
 </table></div></div>
 
-<div class="card">
-<div class="seghead"><b>1 · Agents in the Wild</b><span>6:03–6:15 · 12 min · Leads: Aman and Xiaofeng · Slido #2202657 · <a class="adm" href="https://admin.sli.do/event/9svXtx5sZs6YHGgZX7E81n" target="_blank" rel="noopener">admin ↗</a></span></div>
+<div class="card" id="c-s1">
+<div class="seghead"><b>1 ·Agents in the Wild</b><span>6:03–6:15 · 12 min · Leads: Aman and Xiaofeng · Slido #2202657 · <a class="adm" href="https://admin.sli.do/event/9svXtx5sZs6YHGgZX7E81n" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
 <tr><td class="t">6:03</td><td class="k"><span class="tag p">Poll</span></td><td>Launch the poll: "What is the biggest barrier to agents being effective in production?" Read the result in one sentence.</td></tr>
 <tr><td class="t">6:04</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to Aman and Xiaofeng.
@@ -126,8 +135,8 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <tr><td class="t">6:15</td><td colspan="2"><b>Hard stop.</b> Operator switches the screen to the segment 2 event (#2369391).</td></tr>
 </table></div></div>
 
-<div class="card">
-<div class="seghead"><b>2 · Evals, Harnesses &amp; Optimization</b><span>6:15–6:30 · 15 min · Leads: Kiran and George · Slido #2369391 · <a class="adm" href="https://admin.sli.do/event/99tgxbY288CpQKhpz9TuPK" target="_blank" rel="noopener">admin ↗</a></span></div>
+<div class="card" id="c-s2">
+<div class="seghead"><b>2 ·Evals, Harnesses &amp; Optimization</b><span>6:15–6:30 · 15 min · Leads: Kiran and George · Slido #2369391 · <a class="adm" href="https://admin.sli.do/event/99tgxbY288CpQKhpz9TuPK" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
 <tr><td class="t">6:15</td><td class="k"><span class="tag p">Poll</span></td><td>"Would you ship an agent that only passed simulated-user evals?" Read the result.</td></tr>
 <tr><td class="t">6:16</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to Kiran and George.
@@ -136,8 +145,8 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <tr><td class="t">6:30</td><td colspan="2"><b>Hard stop.</b> Operator switches the screen to the segment 3 event (#1552886).</td></tr>
 </table></div></div>
 
-<div class="card">
-<div class="seghead"><b>3 · RecSys as the Proving Ground</b><span>6:30–6:45 · 15 min · Leads: George and Xiaofeng · Slido #1552886 · <a class="adm" href="https://admin.sli.do/event/swhSALMksRCmAe59yM7haQ" target="_blank" rel="noopener">admin ↗</a></span></div>
+<div class="card" id="c-s3">
+<div class="seghead"><b>3 ·RecSys as the Proving Ground</b><span>6:30–6:45 · 15 min · Leads: George and Xiaofeng · Slido #1552886 · <a class="adm" href="https://admin.sli.do/event/swhSALMksRCmAe59yM7haQ" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
 <tr><td class="t">6:30</td><td class="k"><span class="tag p">Poll</span></td><td>"In 3 years, what ranks your feed?" Read the result.</td></tr>
 <tr><td class="t">6:31</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to George and Xiaofeng.
@@ -146,7 +155,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <tr><td class="t">6:45</td><td colspan="2"><b>Hard stop.</b> Operator brings up the top questions across all three events.</td></tr>
 </table></div></div>
 
-<div class="card">
+<div class="card" id="c-end">
 <div class="seghead"><b>Open Q&amp;A, predictions, close</b><span>6:45–7:00 · 15 min</span></div>
 <div class="table-scroll"><table>
 <tr><td class="t">6:45</td><td class="k"><span class="tag a">Audience</span></td><td><b>Open Q&amp;A (10 min):</b> top-voted Slido questions from any event first, then live hands if there's a floor mic. About 4–5 questions.
@@ -160,5 +169,41 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <tr><td class="t">7:00</td><td class="k"><span class="tag m">You</span></td><td>Thank the panelists by name and the audience. Close on time.</td></tr>
 </table></div></div>
 
-</div></body>
+</div>
+<script>
+(function(){
+  // Schedule in Sydney local time on Sun Dec 6, 2026. [start, end, label, card id]
+  var DAY='2026-12-06', S=[
+    ['17:30','17:40','Huddle outside Parkside 2','c-pre'],
+    ['17:40','17:55','Slido check with operator','c-pre'],
+    ['17:55','18:00','Panelists seated','c-pre'],
+    ['18:00','18:03','Opening · intros','c-open'],
+    ['18:03','18:15','1 · Agents in the Wild','c-s1'],
+    ['18:15','18:30','2 · Evals, Harnesses & Optimization','c-s2'],
+    ['18:30','18:45','3 · RecSys as the Proving Ground','c-s3'],
+    ['18:45','18:55','Open Q&A','c-end'],
+    ['18:55','19:00','Predictions for 2029','c-end']];
+  function m(t){var p=t.split(':');return +p[0]*60+ +p[1];}
+  function fmt(t){var h=Math.floor(t/60),mm=t%60;return (h%12||12)+':'+(mm<10?'0':'')+mm;}
+  function dur(s){s=Math.max(0,Math.round(s));var h=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return (h?h+':'+(mm<10?'0':''):'')+mm+':'+(ss<10?'0':'')+ss;}
+  var tz=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  var clk=document.getElementById('clk'),blk=document.getElementById('blk'),left=document.getElementById('left'),live=null;
+  function tick(){
+    var p={};tz.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+    var h=+p.hour,mi=+p.minute,se=+p.second,now=h*3600+mi*60+se,date=p.year+'-'+p.month+'-'+p.day;
+    clk.textContent=(h%12||12)+':'+p.minute+':'+p.second+(h<12?' AM':' PM');
+    var label='Sydney time',sub='',urgent=false,card=null;
+    if(date===DAY){
+      var first=m(S[0][0])*60,last=m(S[S.length-1][1])*60;
+      if(now<first){label='Before the panel';sub='Huddle at 5:30 in '+dur(first-now);}
+      else if(now>=last){label='Panel over';}
+      else S.forEach(function(b){var a=m(b[0])*60,z=m(b[1])*60;if(now>=a&&now<z){label=b[2];sub=dur(z-now)+' left · until '+fmt(m(b[1]));urgent=z-now<=120;card=b[3];}});
+    } else if(date<DAY){sub='Panel Sun Dec 6, 6:00 PM';}
+    blk.textContent=label;left.textContent=sub;left.className=urgent?'urgent':'';
+    if(card!==live){if(live)document.getElementById(live).classList.remove('live');if(card)document.getElementById(card).classList.add('live');live=card;}
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
 </html>
