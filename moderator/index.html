@@ -30,6 +30,13 @@ td.k{width:1%}
 .seghead b{font-size:1.05rem}.seghead span{color:var(--muted);font-size:.88rem}
 .bio b{display:block}.bio .role{color:var(--muted);font-size:.86rem}
 .bio p{margin:6px 0 0}
+.bio .say-line{font-weight:600}.bio .full{color:var(--muted);font-size:.9rem}
+.admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.admin a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--mod-bg);color:var(--mod);text-decoration:none}
+.admin a:hover{border-color:var(--mod)}
+.admin a b{display:block;color:var(--ink)}.admin a span{font-size:.84rem}
+.admin a.old{background:transparent}
+.adm{color:var(--mod);font-weight:600;text-decoration:none}.adm:hover{text-decoration:underline}
 .flag{color:var(--warn);font-size:.84rem;font-weight:600}
 ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 .table-scroll{overflow-x:auto}
@@ -59,6 +66,17 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 </div>
 <div class="legend"><span style="--c:var(--mod)">You: opening, seeded questions, predictions</span><span style="--c:var(--poll)">Polls</span><span style="--c:var(--aud)">Audience questions</span></div>
 
+<h2>Slido admin (monitor questions and polls)</h2>
+<div class="card">
+<p style="margin:0">Admin views need you signed in to Slido as host or co-host. Audience links are on the <a class="adm" href="../#questions">public page</a>.</p>
+<div class="admin">
+<a href="https://admin.sli.do/event/9svXtx5sZs6YHGgZX7E81n" target="_blank" rel="noopener"><b>1 · Agents in the Wild ↗</b><span>#2202657 · 6:03–6:15</span></a>
+<a href="https://admin.sli.do/event/99tgxbY288CpQKhpz9TuPK" target="_blank" rel="noopener"><b>2 · Evals, Harnesses &amp; Optimization ↗</b><span>#2369391 · 6:15–6:30</span></a>
+<a href="https://admin.sli.do/event/swhSALMksRCmAe59yM7haQ" target="_blank" rel="noopener"><b>3 · RecSys as the Proving Ground ↗</b><span>#1552886 · 6:30–6:45</span></a>
+<a class="old" href="https://admin.sli.do/event/wbQn7rH9odxKf7LbZGkSq4" target="_blank" rel="noopener"><b>Aman's original Slido ↗</b><span>Single event from before the split · check for stray questions</span></a>
+<a class="old" href="https://admin.sli.do/" target="_blank" rel="noopener"><b>All my Slidos ↗</b><span>Slido dashboard</span></a>
+</div></div>
+
 <h2>Before 6:00</h2>
 <div class="card"><table>
 <tr><td class="t">5:30</td><td>10-minute huddle outside Parkside 2: mics, seating.</td></tr>
@@ -75,7 +93,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 </table></div></div>
 
 <div class="card">
-<div class="seghead"><b>1 · Agents in the Wild</b><span>6:03–6:15 · 12 min · Aman and Xiaofeng · Slido #2202657</span></div>
+<div class="seghead"><b>1 · Agents in the Wild</b><span>6:03–6:15 · 12 min · Aman and Xiaofeng · Slido #2202657 · <a class="adm" href="https://admin.sli.do/event/9svXtx5sZs6YHGgZX7E81n" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
 <tr><td class="t">6:03</td><td class="k"><span class="tag p">Poll</span></td><td>Launch the poll: "What is the biggest barrier to agents being effective in production?" Read the result in one sentence.</td></tr>
 <tr><td class="t">6:04</td><td class="k"><span class="tag m">Seeded</span></td><td>
@@ -85,7 +103,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 </table></div></div>
 
 <div class="card">
-<div class="seghead"><b>2 · Evals, Harnesses &amp; Optimization</b><span>6:15–6:30 · 15 min · Kiran and George · Slido #2369391</span></div>
+<div class="seghead"><b>2 · Evals, Harnesses &amp; Optimization</b><span>6:15–6:30 · 15 min · Kiran and George · Slido #2369391 · <a class="adm" href="https://admin.sli.do/event/99tgxbY288CpQKhpz9TuPK" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
 <tr><td class="t">6:15</td><td class="k"><span class="tag p">Poll</span></td><td>"Would you ship an agent that only passed simulated-user evals?" Read the result.</td></tr>
 <tr><td class="t">6:16</td><td class="k"><span class="tag m">Seeded</span></td><td>
@@ -95,7 +113,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 </table></div></div>
 
 <div class="card">
-<div class="seghead"><b>3 · RecSys as the Proving Ground</b><span>6:30–6:45 · 15 min · George and Xiaofeng · Slido #1552886</span></div>
+<div class="seghead"><b>3 · RecSys as the Proving Ground</b><span>6:30–6:45 · 15 min · George and Xiaofeng · Slido #1552886 · <a class="adm" href="https://admin.sli.do/event/swhSALMksRCmAe59yM7haQ" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
 <tr><td class="t">6:30</td><td class="k"><span class="tag p">Poll</span></td><td>"In 3 years, what ranks your feed?" Read the result.</td></tr>
 <tr><td class="t">6:31</td><td class="k"><span class="tag m">Seeded</span></td><td>
@@ -120,16 +138,20 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <li><b>If Slido is quiet:</b> stay on the seeded questions. <b>If it's flooded:</b> merge similar questions ("Several of you asked…").</li>
 </ul></div>
 
-<h2>Panelist intros (one line each)</h2>
-<p class="flag">Drafts until bios arrive. Lines marked ⚠ are unconfirmed; replace them with each person's own bio.</p>
-<div class="card bio"><b>Aman Grover</b><span class="role">Co-organizer · production agent builder · LinkedIn</span>
-<p>"Aman builds agents that actually ship, and co-organized this panel." <span class="flag">⚠ title and team</span></p></div>
-<div class="card bio"><b>Xiaofeng Wang</b><span class="role">Senior Manager, Machine Learning · LinkedIn</span>
-<p>"Xiaofeng leads machine learning at LinkedIn on the agents platform, agent memory and personalization." <span class="flag">⚠ confirm scope</span></p></div>
-<div class="card bio"><b>George Karypis</b><span class="role">University of Minnesota · NTT DATA</span>
-<p>"George is a professor of computer science at the University of Minnesota who works with NTT DATA on enterprise agents. He is known for METIS and two decades of recommender-systems research." <span class="flag">⚠ exact title</span></p></div>
-<div class="card bio"><b>Kiran Lakkaraju</b><span class="role">Snorkel AI</span>
-<p>"Kiran works on agent evaluation at Snorkel AI and spoke at the Expo earlier today on benchmarking agents." <span class="flag">⚠ title</span></p></div>
+<h2>Panelist intros</h2>
+<p class="sub">Say the bold line at 6:00 (in segment order). The full bio below it is what each panelist sent on Dec 3–4.</p>
+<div class="card bio"><b>Aman Grover</b><span class="role">Head of AI and Data, LinkedIn Premium · co-organizer</span>
+<p class="say-line">"Aman leads AI and Data for LinkedIn Premium, building recommendation, personalization and agentic AI systems at scale, and co-organized this panel."</p>
+<p class="full">Aman Grover is the Head of AI and Data for LinkedIn Premium, where he leads a multidisciplinary organization spanning Applied AI, Machine Learning, Data Science, and Data Engineering. His work focuses on building and scaling AI-powered recommendation systems, personalization, causal machine learning, and agentic AI to drive member value and business growth. With extensive experience translating AI research into large-scale production systems, Aman is passionate about the intersection of AI agents, recommendation systems, and their impact on real-world business applications.</p></div>
+<div class="card bio"><b>Xiaofeng Wang</b><span class="role">Senior Engineering Manager, LinkedIn · Agents Platform &amp; Cognitive Memory Agent</span>
+<p class="say-line">"Xiaofeng leads the Agents Platform and Cognitive Memory Agent teams behind all of LinkedIn's member-facing AI agents, including Hiring Assistant."</p>
+<p class="full">Xiaofeng Wang is a Senior Engineering Manager at LinkedIn, leading the Agents Platform and Cognitive Memory Agent (CMA) teams that power all of LinkedIn's member-facing production AI agents, including LinkedIn Hiring Assistant (LiHA). His work focuses on agent infrastructure, memory, and continuous learning, bridging cutting-edge AI research with large-scale production systems to enable more intelligent, personalized, and proactive AI agents.</p></div>
+<div class="card bio"><b>Kiran Lakkaraju</b><span class="role">Director of Research, Snorkel AI</span>
+<p class="say-line">"Kiran is Director of Research at Snorkel AI, working on next-generation benchmarks and evaluations, after Microsoft Security and a U.S. Department of Energy national lab."</p>
+<p class="full">Kiran Lakkaraju is a Director of Research at Snorkel AI focusing on next generation benchmarks and evaluations to support multiple domains. He previously worked at Microsoft Security and a U.S. Department of Energy National Lab.</p></div>
+<div class="card bio"><b>George Karypis</b><span class="role">Chief Scientist, NTT DATA AIVista · Distinguished McKnight University Professor, University of Minnesota</span>
+<p class="say-line">"George is Chief Scientist at NTT DATA AIVista and a Distinguished McKnight University Professor at Minnesota, whose early work on item-based collaborative filtering helped shape recommender systems."</p>
+<p class="full">George Karypis is Chief Scientist at NTT DATA AIVista and a Distinguished McKnight University Professor at the University of Minnesota. His research spans recommender systems, data mining, and scalable machine learning, including early work on item-based collaborative filtering.</p></div>
 
 </div></body>
 </html>
