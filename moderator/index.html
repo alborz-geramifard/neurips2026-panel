@@ -72,14 +72,14 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div class="card tldr"><b>The split</b>
 <ul>
 <li><b>Half the hour is yours: the opening, seeded questions and predictions (30 min). Half is the audience's: polls, live Slido questions and open Q&amp;A (30 min).</b></li>
-<li>In each segment, run the poll, then about half the remaining time on seeded questions and half on top-voted Slido questions. Leads take the first pass; anyone can jump in.</li>
+<li>In each segment, launch the poll at the start and leave voting open. Spend about half the time on seeded questions, announce the poll result at the midpoint, then spend the rest on top-voted Slido questions. Leads take the first pass; anyone can jump in.</li>
 <li>Hard stops: <b>6:15</b>, <b>6:30</b>, <b>6:45</b>, <b>6:55</b>. If a segment runs long, drop seeded questions, not the Slido slot.</li>
 </ul></div>
 
 <div class="bar" aria-label="Time split">
 <div class="m" style="flex:3">3</div>
-<div class="p" style="flex:3">3</div>
 <div class="m" style="flex:22">Seeded Qs 22</div>
+<div class="p" style="flex:3">3</div>
 <div class="a" style="flex:17">Slido Qs 17</div>
 <div class="a" style="flex:10">Q&amp;A 10</div>
 <div class="m" style="flex:5">2029 · 5</div>
@@ -127,9 +127,10 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div class="card" id="c-s1">
 <div class="seghead"><b>1 · Agents in the Wild</b><span>6:03–6:15 · 12 min · Leads: Aman and Xiaofeng · Slido #2202657 · <a class="adm" href="https://admin.sli.do/event/9svXtx5sZs6YHGgZX7E81n" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
-<tr><td class="t">6:03</td><td class="k"><span class="tag p">Poll</span></td><td>Launch the poll: "What is the biggest barrier to agents being effective in production?" Read the result in one sentence.</td></tr>
-<tr><td class="t">6:04</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to Aman and Xiaofeng.
+<tr><td class="t">6:03</td><td class="k"><span class="tag p">Poll</span></td><td>Launch the poll: "What is the biggest barrier to agents being effective in production?" Voting stays open; don't show results yet.</td></tr>
+<tr><td class="t">6:03</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to Aman and Xiaofeng.
 <ul class="tight"><li>What blocks deployment most: reliability, compounding errors, tool misuse, cost or safety?</li><li>What's solved in research but still unsolved in production?</li></ul></td></tr>
+<tr><td class="t">6:09</td><td class="k"><span class="tag p">Result</span></td><td>Show the poll result and read it in one sentence. Ask a panelist to react, then go to Slido.</td></tr>
 <tr><td class="t">6:10</td><td class="k"><span class="tag a">Slido</span></td><td>Top-voted questions for segment 1 (about 2). <a class="adm" href="https://admin.sli.do/event/9svXtx5sZs6YHGgZX7E81n" target="_blank" rel="noopener">Open admin ↗</a>
 <span class="tip">Read each verbatim and aim it at one panelist, then open it up. Skip any the panel already covered. Quiet: stay on seeded questions. Flooded: merge similar ones ("Several of you asked…").</span></td></tr>
 <tr><td class="t">6:15</td><td colspan="2"><b>Hard stop.</b> Operator switches the screen to the segment 2 event (#2369391).</td></tr>
@@ -138,9 +139,10 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div class="card" id="c-s2">
 <div class="seghead"><b>2 · Evals, Harnesses &amp; Optimization</b><span>6:15–6:30 · 15 min · Leads: Kiran and George · Slido #2369391 · <a class="adm" href="https://admin.sli.do/event/99tgxbY288CpQKhpz9TuPK" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
-<tr><td class="t">6:15</td><td class="k"><span class="tag p">Poll</span></td><td>"Would you ship an agent that only passed simulated-user evals?" Read the result.</td></tr>
-<tr><td class="t">6:16</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to Kiran and George.
+<tr><td class="t">6:15</td><td class="k"><span class="tag p">Poll</span></td><td>Launch: "Would you ship an agent that only passed simulated-user evals?" Voting stays open.</td></tr>
+<tr><td class="t">6:15</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to Kiran and George.
 <ul class="tight"><li>How do you evaluate a trajectory when success isn't a single label?</li><li>Can simulated users close the offline–online gap, or replace online experiments?</li><li>What moves the needle most: base models, supervised fine-tuning (SFT) or reinforcement learning (RL) on traces, or scaffolding?</li></ul></td></tr>
+<tr><td class="t">6:23</td><td class="k"><span class="tag p">Result</span></td><td>Show the poll result and read it. Quick panel reaction.</td></tr>
 <tr><td class="t">6:24</td><td class="k"><span class="tag a">Slido</span></td><td>Top-voted questions for segment 2 (2–3). <a class="adm" href="https://admin.sli.do/event/99tgxbY288CpQKhpz9TuPK" target="_blank" rel="noopener">Open admin ↗</a></td></tr>
 <tr><td class="t">6:30</td><td colspan="2"><b>Hard stop.</b> Operator switches the screen to the segment 3 event (#1552886).</td></tr>
 </table></div></div>
@@ -148,9 +150,10 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div class="card" id="c-s3">
 <div class="seghead"><b>3 · RecSys (Recommender Systems) as the Proving Ground</b><span>6:30–6:45 · 15 min · Leads: George and Xiaofeng · Slido #1552886 · <a class="adm" href="https://admin.sli.do/event/swhSALMksRCmAe59yM7haQ" target="_blank" rel="noopener">admin ↗</a></span></div>
 <div class="table-scroll"><table>
-<tr><td class="t">6:30</td><td class="k"><span class="tag p">Poll</span></td><td>"In 3 years, what ranks your feed?" Read the result.</td></tr>
-<tr><td class="t">6:31</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to George and Xiaofeng.
+<tr><td class="t">6:30</td><td class="k"><span class="tag p">Poll</span></td><td>Launch: "In 3 years, what ranks your feed?" Voting stays open.</td></tr>
+<tr><td class="t">6:30</td><td class="k"><span class="tag m">Seeded</span></td><td>First pass to George and Xiaofeng.
 <ul class="tight"><li>Will agents replace the retrieve → rank → recommend stack, or rebuild it?</li><li>Can agents optimize long-term goals and stay measurable?</li><li>Is agent memory the new user embedding?</li></ul></td></tr>
+<tr><td class="t">6:38</td><td class="k"><span class="tag p">Result</span></td><td>Show the poll result and read it. Quick panel reaction.</td></tr>
 <tr><td class="t">6:39</td><td class="k"><span class="tag a">Slido</span></td><td>Top-voted questions for segment 3 (2–3). <a class="adm" href="https://admin.sli.do/event/swhSALMksRCmAe59yM7haQ" target="_blank" rel="noopener">Open admin ↗</a></td></tr>
 <tr><td class="t">6:45</td><td colspan="2"><b>Hard stop.</b> Operator keeps the segment 3 event (#1552886) on screen. It collects all remaining questions for Open Q&amp;A.</td></tr>
 </table></div></div>
