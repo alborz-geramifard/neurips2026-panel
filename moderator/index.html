@@ -28,8 +28,8 @@ td.k{width:1%}
 .say{display:block;margin-top:4px;color:var(--muted);font-style:italic}
 .seghead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .seghead b{font-size:1.05rem}.seghead span{color:var(--muted);font-size:.88rem}
-.bio b{display:block}.bio .role{color:var(--muted);font-size:.86rem}
-.bio p{margin:6px 0 0}
+ul.intros{margin:6px 0;padding-left:20px}ul.intros li{margin:8px 0}
+.intros .role{color:var(--muted);font-size:.84rem}
 .flag{color:var(--warn);font-size:.84rem;font-weight:600}
 ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 .table-scroll{overflow-x:auto}
@@ -71,7 +71,15 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div class="card">
 <div class="seghead"><b>Opening</b><span>6:00–6:03 · 3 min</span></div>
 <div class="table-scroll"><table>
-<tr><td class="t">6:00</td><td class="k"><span class="tag m">You</span></td><td>Welcome. Introduce each panelist in one line (intros below). Point the audience to the live polls and the Slido question pool: "Scan the QR. Vote and ask throughout. The top-voted questions come to the stage."</td></tr>
+<tr><td class="t">6:00</td><td class="k"><span class="tag m">You</span></td><td>Welcome. Introduce each panelist in one line:
+<ul class="intros">
+<li><b>Aman Grover</b> <span class="role">Co-organizer · production agent builder · LinkedIn</span><br>"Aman builds agents that actually ship, and co-organized this panel." <span class="flag">⚠ title and team</span></li>
+<li><b>Xiaofeng Wang</b> <span class="role">Senior Manager, Machine Learning · LinkedIn</span><br>"Xiaofeng leads machine learning at LinkedIn on the agents platform, agent memory and personalization." <span class="flag">⚠ confirm scope</span></li>
+<li><b>George Karypis</b> <span class="role">University of Minnesota · NTT DATA</span><br>"George is a professor of computer science at the University of Minnesota who works with NTT DATA on enterprise agents. He is known for METIS and two decades of recommender-systems research." <span class="flag">⚠ exact title</span></li>
+<li><b>Kiran Lakkaraju</b> <span class="role">Snorkel AI</span><br>"Kiran works on agent evaluation at Snorkel AI and spoke at the Expo earlier today on benchmarking agents." <span class="flag">⚠ title</span></li>
+</ul>
+<span class="flag">Drafts until bios arrive. Replace ⚠ lines with each person's own bio.</span></td></tr>
+<tr><td class="t">6:02</td><td class="k"><span class="tag m">You</span></td><td>Point the audience to the live polls and the Slido question pool: "Scan the QR. Vote and ask throughout. The top-voted questions come to the stage."</td></tr>
 </table></div></div>
 
 <div class="card">
@@ -122,17 +130,6 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <li><b>Operator:</b> someone off stage runs Slido and switches events at 6:15 and 6:30.</li>
 <li><b>If Slido is quiet:</b> stay on the seeded questions. <b>If it's flooded:</b> merge similar questions ("Several of you asked…").</li>
 </ul></div>
-
-<h2>Panelist intros (one line each)</h2>
-<p class="flag">Drafts until bios arrive. Lines marked ⚠ are unconfirmed; replace them with each person's own bio.</p>
-<div class="card bio"><b>Aman Grover</b><span class="role">Co-organizer · production agent builder · LinkedIn</span>
-<p>"Aman builds agents that actually ship, and co-organized this panel." <span class="flag">⚠ title and team</span></p></div>
-<div class="card bio"><b>Xiaofeng Wang</b><span class="role">Senior Manager, Machine Learning · LinkedIn</span>
-<p>"Xiaofeng leads machine learning at LinkedIn on the agents platform, agent memory and personalization." <span class="flag">⚠ confirm scope</span></p></div>
-<div class="card bio"><b>George Karypis</b><span class="role">University of Minnesota · NTT DATA</span>
-<p>"George is a professor of computer science at the University of Minnesota who works with NTT DATA on enterprise agents. He is known for METIS and two decades of recommender-systems research." <span class="flag">⚠ exact title</span></p></div>
-<div class="card bio"><b>Kiran Lakkaraju</b><span class="role">Snorkel AI</span>
-<p>"Kiran works on agent evaluation at Snorkel AI and spoke at the Expo earlier today on benchmarking agents." <span class="flag">⚠ title</span></p></div>
 
 </div></body>
 </html>
