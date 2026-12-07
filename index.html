@@ -114,10 +114,27 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;margin-bottom:22px}
 .face.initials{display:grid;place-items:center;color:#fff;font-family:"Space Grotesk",sans-serif;font-size:3rem;font-weight:700;letter-spacing:.02em;opacity:.85}
 .person .invited{display:inline-block;margin-top:6px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:2px 10px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .tag{display:inline-block;vertical-align:middle;margin-left:10px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:4px 12px;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-/* slido */
-.slido{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.slido iframe{width:100%;height:560px;border:0;display:block}
-.slido .fallback{padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-top:1px solid var(--line)}
+/* Q&A archive */
+.arch{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.arch aside{display:grid;gap:14px;position:sticky;top:128px}
+.apoll,.anums,.qlist{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.apoll{padding:20px 22px}
+.apoll small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:6px}
+.apoll h3{font-size:1.05rem;line-height:1.3;margin-bottom:14px}
+.anums{margin:0;padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.anums dt{font-size:.74rem;color:var(--muted);font-weight:600}
+.anums dd{margin:0;font-family:"Space Grotesk",sans-serif;font-size:1.5rem;font-weight:700;color:var(--blue);line-height:1.1}
+.qlist{list-style:none;margin:0;padding:6px 0}
+.qlist li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:14px 20px;border-top:1px solid var(--line)}
+.qlist li:first-child{border-top:0}
+.qlist .up{display:grid;place-items:center;align-self:start;height:44px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-family:"Space Grotesk",sans-serif;font-size:1.1rem;position:relative;padding-top:10px}
+.qlist .up::before{content:"";position:absolute;top:7px;left:50%;margin-left:-5px;border:5px solid transparent;border-bottom-color:currentColor;border-top:0}
+.qlist p{margin:0;font-size:.95rem;line-height:1.5}
+.qlist li span{display:block;margin-top:4px;font-size:.76rem;color:var(--muted)}
+.qlist li.seed p{color:var(--muted)}
+.qlist li.seed .up{background:#eef1f6;color:var(--muted)}
+.seedtag{display:inline-block;font-style:normal;background:#eef1f6;color:var(--muted);border-radius:999px;padding:1px 9px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+@media(max-width:860px){.arch{grid-template-columns:1fr}.arch aside{position:static}}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;font-weight:600;box-shadow:0 10px 24px -12px rgba(29,78,216,.8)}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}
 /* recap */
@@ -177,7 +194,7 @@ footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:3px;b
   .chips{flex-wrap:wrap}.chip{padding:7px 11px;font-size:.8rem}
   .people{grid-template-columns:repeat(2,1fr);gap:12px}.face{width:120px;height:120px}
   .question{grid-template-columns:1fr;padding:22px}.question .q{display:none}.question p{font-size:1.1rem}
-  .seg{padding:20px}.slido iframe{height:480px}
+  .seg{padding:20px}.qlist li{padding:12px 14px;grid-template-columns:40px 1fr}
   .stat b{font-size:2rem}.stat{padding:16px}.erow{grid-template-columns:1fr;gap:6px}.erow .num{text-align:left}.take .big{font-size:2.5rem}.top-q p{font-size:1rem}
   section{padding:44px 0}h2{font-size:1.5rem}
 }
@@ -186,7 +203,7 @@ footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:3px;b
 <body>
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#"><img src="assets/logo.png" alt="">Agents in Production</a>
-  <ul><li><a href="#recap">Recap</a></li><li><a href="#why">Why</a></li><li><a href="#panelists">Panelists</a></li><li><a href="#arc">Discussion</a></li><li class="keep"><a class="cta" href="#questions">Ask a question</a></li></ul>
+  <ul><li><a href="#recap">Recap</a></li><li><a href="#why">Why</a></li><li><a href="#panelists">Panelists</a></li><li><a href="#arc">Discussion</a></li><li class="keep"><a class="cta" href="#questions">Q&amp;A archive</a></li></ul>
 </div></nav>
 
 <header class="hero"><div class="wrap grid">
@@ -309,59 +326,115 @@ footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:3px;b
       <h3>Agents in the Wild</h3>
       <ul><li>What blocks deployment most: reliability, compounding errors, tool misuse, cost or safety?</li><li>What's solved in research but still unsolved in production?</li></ul>
       <div class="poll"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Poll: What is the biggest barrier to agents being effective in production?</div>
-      <div class="acts"><a class="ask" href="#questions" data-seg="1" data-view="questions"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9.5 10.5h5M9.5 13.5h3"/></svg> Ask a question</a><a class="ask vote" href="#questions" data-seg="1" data-view="polls"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> Vote in the poll</a></div>
+      <div class="acts"><a class="ask" href="#questions" data-seg="1" data-view="questions"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9.5 10.5h5M9.5 13.5h3"/></svg> See the questions</a><a class="ask vote" href="#questions" data-seg="1" data-view="polls"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> See poll results</a></div>
     </div>
     <div class="seg"><div class="top"><div class="num">2</div><div class="min">6:15 · 15 min</div></div>
       <h3>Evals, Harnesses &amp; Optimization</h3>
       <ul><li>How do you evaluate a trajectory when success isn't a single label?</li><li>Can simulated users close the offline–online gap, or replace online experiments?</li><li>What moves the needle most: base models, SFT/RL on traces, or scaffolding?</li></ul>
       <div class="poll"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Poll: Would you ship an agent that only passed simulated-user evals?</div>
-      <div class="acts"><a class="ask" href="#questions" data-seg="2" data-view="questions"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9.5 10.5h5M9.5 13.5h3"/></svg> Ask a question</a><a class="ask vote" href="#questions" data-seg="2" data-view="polls"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> Vote in the poll</a></div>
+      <div class="acts"><a class="ask" href="#questions" data-seg="2" data-view="questions"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9.5 10.5h5M9.5 13.5h3"/></svg> See the questions</a><a class="ask vote" href="#questions" data-seg="2" data-view="polls"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> See poll results</a></div>
     </div>
     <div class="seg"><div class="top"><div class="num">3</div><div class="min">6:30 · 15 min</div></div>
       <h3>RecSys as the Proving Ground</h3>
       <ul><li>Will agents replace the retrieve → rank → recommend stack, or rebuild it?</li><li>Can agents optimize long-term goals and stay measurable?</li><li>Is agent memory the new user embedding?</li></ul>
       <div class="poll"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Poll: In 3 years, what ranks your feed?</div>
-      <div class="acts"><a class="ask" href="#questions" data-seg="3" data-view="questions"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9.5 10.5h5M9.5 13.5h3"/></svg> Ask a question</a><a class="ask vote" href="#questions" data-seg="3" data-view="polls"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> Vote in the poll</a></div>
+      <div class="acts"><a class="ask" href="#questions" data-seg="3" data-view="questions"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9.5 10.5h5M9.5 13.5h3"/></svg> See the questions</a><a class="ask vote" href="#questions" data-seg="3" data-view="polls"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> See poll results</a></div>
     </div>
   </div>
   <p class="qa-note"><b>6:00</b> Opening · <b>6:45</b> Open Q&amp;A, top-voted on Slido (10 min) · <b>6:55</b> One-sentence predictions for 2029 · <b>7:00</b> Close<br>Ask and vote throughout: each segment starts with a few seeded questions, then moves to your top-voted ones.</p>
 </div></section>
 
 <section id="questions"><div class="wrap">
-  <div class="eyebrow">Q&amp;A &amp; polls</div><h2>Ask a question. Upvote the best. Cast your vote.</h2>
-  <p class="qa-note" style="margin:0 0 18px;text-align:left">Each segment has its own Slido: questions and a poll. Pick a segment below.</p>
-  <div class="qtabs" id="qtabs"><button class="qtab on" type="button" data-seg="1"><i>1</i>Agents in the Wild</button><button class="qtab" type="button" data-seg="2"><i>2</i>Evals, Harnesses &amp; Optimization</button><button class="qtab" type="button" data-seg="3"><i>3</i>RecSys as the Proving Ground</button></div>
+  <div class="eyebrow">Q&amp;A &amp; polls · archive</div><h2>Every question, every vote</h2>
+  <p class="qa-note" style="margin:0 0 18px;text-align:left">The live Slidos are closed. Here's everything the audience posted, per segment: the poll result and every question, ranked by upvotes, with typos lightly fixed. Times are Sydney time on December 6. <span class="seedtag">Starter</span> marks a question the organizers posted on December 4 to start the discussion.</p>
+  <div class="qtabs" id="qtabs" role="tablist"><button class="qtab on" type="button" data-seg="1"><i>1</i>Agents in the Wild</button><button class="qtab" type="button" data-seg="2"><i>2</i>Evals, Harnesses &amp; Optimization</button><button class="qtab" type="button" data-seg="3"><i>3</i>RecSys as the Proving Ground</button></div>
   <div id="qpanes">
-    <div class="qpane on" data-seg="1" data-hash="9svXtx5sZs6YHGgZX7E81n" data-code="2202657">
-      <div class="slido"><div class="fallback"><a class="btn" href="https://app.sli.do/event/9svXtx5sZs6YHGgZX7E81n" target="_blank" rel="noopener">Open Slido ↗</a><span style="color:var(--muted);font-size:.9rem">Event code <b>#2202657</b> · Agents in the Wild</span></div></div>
-    </div>
-    <div class="qpane" data-seg="2" data-hash="99tgxbY288CpQKhpz9TuPK" data-code="2369391">
-      <div class="slido"><div class="fallback"><a class="btn" href="https://app.sli.do/event/99tgxbY288CpQKhpz9TuPK" target="_blank" rel="noopener">Open Slido ↗</a><span style="color:var(--muted);font-size:.9rem">Event code <b>#2369391</b> · Evals, Harnesses &amp; Optimization</span></div></div>
-    </div>
-    <div class="qpane" data-seg="3" data-hash="swhSALMksRCmAe59yM7haQ" data-code="1552886">
-      <div class="slido"><div class="fallback"><a class="btn" href="https://app.sli.do/event/swhSALMksRCmAe59yM7haQ" target="_blank" rel="noopener">Open Slido ↗</a><span style="color:var(--muted);font-size:.9rem">Event code <b>#1552886</b> · RecSys as the Proving Ground</span></div></div>
-    </div>
+    <div class="qpane on" data-seg="1"><div class="arch">
+      <aside>
+        <div class="apoll"><small>Poll · 49 votes</small><h3>What is the biggest barrier to agents being effective in production?</h3>
+          <div class="bar win"><div class="t"><span>Lack of proper evaluation</span><b>55%</b></div><div class="tr"><i style="width:55%"></i></div></div>
+          <div class="bar"><div class="t"><span>Compounding errors</span><b>33%</b></div><div class="tr"><i style="width:33%"></i></div></div>
+          <div class="bar"><div class="t"><span>Cost / latency</span><b>12%</b></div><div class="tr"><i style="width:12%"></i></div></div>
+        </div>
+        <dl class="anums"><div><dt>Joined Slido</dt><dd>193</dd></div><div><dt>Voted in poll</dt><dd>49</dd></div><div><dt>Audience questions</dt><dd>10</dd></div><div><dt>Upvotes on them</dt><dd>19</dd></div></dl>
+      </aside>
+      <ol class="qlist">
+        <li class="seed"><b class="up">7</b><div><p>What's solved in research but still unsolved in production?</p><span><em class="seedtag">Starter</em></span></div></li>
+        <li><b class="up">6</b><div><p>Enterprise adoption: how are you thinking about data exfiltration risk where external artifacts (emails/docs/spreadsheets/autocad plans) may try to PI the agent?</p><span>6:13 PM</span></div></li>
+        <li><b class="up">3</b><div><p>What are the most useful concepts or metrics that we should consider when measuring agent reliability?</p><span>6:17 PM</span></div></li>
+        <li><b class="up">2</b><div><p>Latency: how do we move beyond chatbots but still bring big models? Pregen throws too much cost away, livegen risks abandonment.</p><span>6:15 PM</span></div></li>
+        <li><b class="up">2</b><div><p>Getting agents to work in playgrounds is one thing, getting them to work on real messy data is another. How to set good alerting to know if it's making a mess?</p><span>6:17 PM</span></div></li>
+        <li><b class="up">2</b><div><p>You mentioned SFT as a measure of cost efficiency. What percentage of your workload runs on a post-trained customized model?</p><span>6:20 PM</span></div></li>
+        <li><b class="up">1</b><div><p>What is your recipe for cost-efficient productionizing of AI agents?</p><span>6:13 PM</span></div></li>
+        <li><b class="up">1</b><div><p>How do you decide between passing a single big task to a strong LLM vs breaking it down to smaller tasks and building an agentic workflow using small LLMs?</p><span>6:17 PM</span></div></li>
+        <li><b class="up">1</b><div><p>What failures are your evals missing that users got smacked with instead, and what are you changing in your eval process because of it?</p><span>6:21 PM</span></div></li>
+        <li><b class="up">1</b><div><p>Is this a calibration to escalation problem? Give the agents an ability when confounded to ask a better model and ultimately the user.</p><span>6:30 PM</span></div></li>
+        <li class="seed"><b class="up">0</b><div><p>What blocks deployment most: reliability, compounding errors, tool misuse, cost or safety?</p><span><em class="seedtag">Starter</em></span></div></li>
+        <li><b class="up">0</b><div><p>If something goes wrong (silent errors especially), what is the typical mean time to detect (MTTD), and how is the error even detected?</p><span>6:15 PM</span></div></li>
+      </ol>
+    </div></div>
+    <div class="qpane" data-seg="2"><div class="arch">
+      <aside>
+        <div class="apoll"><small>Poll · 49 votes</small><h3>Would you ship an agent that only passed simulated-user evals?</h3>
+          <div class="bar win"><div class="t"><span>Only with a small live canary</span><b>65%</b></div><div class="tr"><i style="width:65%"></i></div></div>
+          <div class="bar"><div class="t"><span>Never, offline evals lie</span><b>12%</b></div><div class="tr"><i style="width:12%"></i></div></div>
+          <div class="bar"><div class="t"><span>We don't have evals, we have vibes</span><b>12%</b></div><div class="tr"><i style="width:12%"></i></div></div>
+          <div class="bar"><div class="t"><span>Yes, that's how we ship today</span><b>10%</b></div><div class="tr"><i style="width:10%"></i></div></div>
+        </div>
+        <dl class="anums"><div><dt>Joined Slido</dt><dd>95</dd></div><div><dt>Voted in poll</dt><dd>49</dd></div><div><dt>Audience questions</dt><dd>10</dd></div><div><dt>Upvotes on them</dt><dd>17</dd></div></dl>
+      </aside>
+      <ol class="qlist">
+        <li class="seed"><b class="up">10</b><div><p>How do you evaluate a trajectory when success isn't a single label?</p><span><em class="seedtag">Starter</em></span></div></li>
+        <li><b class="up">5</b><div><p>How do you decide between passing a single big task to a strong LLM vs breaking it down to smaller tasks and building an agentic workflow using small LLMs?</p><span>6:21 PM</span></div></li>
+        <li><b class="up">4</b><div><p>How to account for the bias and stereotypes that have been documented to get exacerbated in LLM-based user simulation?</p><span>6:23 PM</span></div></li>
+        <li><b class="up">2</b><div><p>How to ensure appropriate distribution and non-overlapping bifurcation of work among the agents, to avoid parallel agents each working on the same trajectory?</p><span>6:23 PM</span></div></li>
+        <li><b class="up">2</b><div><p>What kind of metrics have you considered for your agent’s live evaluation?</p><span>6:26 PM</span></div></li>
+        <li class="seed"><b class="up">1</b><div><p>What moves the needle most: base models, SFT/RL on traces, or scaffolding?</p><span><em class="seedtag">Starter</em></span></div></li>
+        <li class="seed"><b class="up">1</b><div><p>Can simulated users close the offline–online gap, or replace online experiments?</p><span><em class="seedtag">Starter</em></span></div></li>
+        <li><b class="up">1</b><div><p>How do we know when an agent is good enough to ship? What rubrics and evals are the most critical for high-confidence delivery?</p><span>6:28 PM</span></div></li>
+        <li><b class="up">1</b><div><p>What does “high-quality human data” mean to you, and how do you collect it? An example would be really helpful.</p><span>6:29 PM</span></div></li>
+        <li><b class="up">1</b><div><p>Any tips on how to set up A/B tests for agents? What metrics or user interactions should we focus on?</p><span>6:31 PM</span></div></li>
+        <li><b class="up">1</b><div><p>In most apps, asking users to prompt something would disrupt the experience. Can agents behave relevantly using implicit feedback only?</p><span>6:42 PM</span></div></li>
+        <li><b class="up">0</b><div><p>Should you score the intermediate predictions an agent makes, not just its final answer?</p><span>6:49 PM</span></div></li>
+        <li><b class="up">0</b><div><p>If we’re using agents to help predict an outcome, should we eval based just on the actual outcome or the intermediate logic? And for logic, how do you eval that?</p><span>6:53 PM</span></div></li>
+      </ol>
+    </div></div>
+    <div class="qpane" data-seg="3"><div class="arch">
+      <aside>
+        <div class="apoll"><small>Poll · 44 votes</small><h3>In 3 years, what ranks your feed?</h3>
+          <div class="bar win"><div class="t"><span>An agent that calls ranking as a tool</span><b>39%</b></div><div class="tr"><i style="width:39%"></i></div></div>
+          <div class="bar"><div class="t"><span>A bigger ranking model, same stack</span><b>27%</b></div><div class="tr"><i style="width:27%"></i></div></div>
+          <div class="bar"><div class="t"><span>An agent, no ranking model at all</span><b>18%</b></div><div class="tr"><i style="width:18%"></i></div></div>
+          <div class="bar"><div class="t"><span>Nobody, I'll have left the feed</span><b>16%</b></div><div class="tr"><i style="width:16%"></i></div></div>
+        </div>
+        <dl class="anums"><div><dt>Joined Slido</dt><dd>87</dd></div><div><dt>Voted in poll</dt><dd>44</dd></div><div><dt>Audience questions</dt><dd>10</dd></div><div><dt>Upvotes on them</dt><dd>17</dd></div></dl>
+      </aside>
+      <ol class="qlist">
+        <li><b class="up">5</b><div><p>Can agentic-based recommendation solve social media addiction by moving from rewarding engagement to rewarding other aspects with more control over the system?</p><span>6:20 PM</span></div></li>
+        <li class="seed"><b class="up">4</b><div><p>Will agents replace the retrieve → rank → recommend stack, or rebuild it?</p><span><em class="seedtag">Starter</em></span></div></li>
+        <li class="seed"><b class="up">3</b><div><p>Is agent memory the new user embedding?</p><span><em class="seedtag">Starter</em></span></div></li>
+        <li><b class="up">2</b><div><p>Is LinkedIn using LLMs (autoregressive and non-autoregressive) for the feed today? Or are neural nets and bandits still in front?</p><span>6:38 PM</span></div></li>
+        <li><b class="up">2</b><div><p>In a world where each person has a personal AI agent that curates recommendations for them, what role is left for platform-level recommenders like LinkedIn's?</p><span>6:44 PM</span></div></li>
+        <li><b class="up">2</b><div><p>Given that LLMs are inherently non-deterministic, how should we think about building reliable AI systems on top of them?</p><span>6:45 PM</span></div></li>
+        <li><b class="up">2</b><div><p>What’s the minimum pass rate you’d require for a healthcare agent?</p><span>6:49 PM</span></div></li>
+        <li><b class="up">2</b><div><p>In the context of RecSys, what is the friction pathway for meaningful AI adoption: behaviors, people, or technology, and in what order?</p><span>6:49 PM</span></div></li>
+        <li class="seed"><b class="up">1</b><div><p>Can agents optimize long-term goals and stay measurable?</p><span><em class="seedtag">Starter</em></span></div></li>
+        <li><b class="up">1</b><div><p>How do you decide between passing a single big task to a strong LLM vs breaking it down to smaller tasks and building an agentic workflow using small LLMs?</p><span>6:37 PM</span></div></li>
+        <li><b class="up">1</b><div><p>Future looking: can we expect most of the lift in agent performance to come from the harness vs the model over time?</p><span>6:39 PM</span></div></li>
+        <li><b class="up">0</b><div><p>Is recommendation from a universe still relevant? An agent can just curate whatever you want?</p><span>6:52 PM</span></div></li>
+        <li><b class="up">0</b><div><p>What users watch depends on their emotional state (which might depend on several things). Is the key to more accurate recommendations estimating users' emotion?</p><span>7:00 PM</span></div></li>
+      </ol>
+    </div></div>
   </div>
   <script>
     (function(){
       var panes=[].slice.call(document.querySelectorAll('#qpanes .qpane')),tabs=[].slice.call(document.querySelectorAll('#qtabs .qtab'));
-      function url(p,view){return 'https://app.sli.do/event/'+p.dataset.hash+(view?'/live/'+view:'');}
-      function mount(p,view,guard){
-        var box=p.querySelector('.slido'),f=box.querySelector('iframe'),u=url(p,view);
-        if(f){ if(view&&f.getAttribute('src')!==u) f.setAttribute('src',u); return; }
-        var y=window.scrollY;
-        box.innerHTML='<iframe src="'+u+'" title="Slido" allow="clipboard-write" tabindex="-1"></iframe><div class="fallback"><a class="btn" href="'+url(p)+'" target="_blank" rel="noopener">Open Slido ↗</a><span style="color:var(--muted);font-size:.9rem">Or go to slido.com and enter <b>#'+p.dataset.code+'</b>.</span></div>';
-        if(guard) setTimeout(function(){ if(Math.abs(window.scrollY-y)>200) window.scrollTo({top:y}); },800);
-      }
-      function show(n,view){
+      function show(n){
         tabs.forEach(function(t){t.classList.toggle('on',t.dataset.seg==n);});
-        panes.forEach(function(p){var on=p.dataset.seg==n;p.classList.toggle('on',on);if(on)mount(p,view);});
+        panes.forEach(function(p){p.classList.toggle('on',p.dataset.seg==n);});
       }
       tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.seg);});});
-      document.querySelectorAll('a[href="#questions"]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.seg||1,a.dataset.view);});});
-      var wrap=document.getElementById('qpanes');
-      if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ mount(panes[0],null,true); o.disconnect(); } }); },{rootMargin:'300px 0px'}).observe(wrap); }
-      else mount(panes[0]);
+      document.querySelectorAll('a[href="#questions"]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.seg||1);});});
     })();
   </script>
 </div></section>
